@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Leadership - Gem Assist Enterprise{% endblock %}
+{% block content %}
+<div class="page-header py-5 text-center">
+    <div class="container">
+        <h1><i class="fas fa-users-cog me-3"></i>Executive Leadership</h1>
+        <p class="lead">Meet the senior leadership team driving innovation and operational excellence at GEM Enterprise</p>
+    </div>
+</div>
+<div class="container py-5">
+    <div class="row g-4 mb-5">
+        {% for leader in [
+            {"icon": "fas fa-shield-alt", "name": "Director of Cybersecurity", "dept": "Security Division", "desc": "Leads all threat monitoring, incident response, and defensive security programs across the enterprise."},
+            {"icon": "fas fa-building", "name": "Director of Real Estate", "dept": "Alliance Trust Realty", "desc": "Oversees all real estate advisory, listing, and trust management services under Alliance Trust Realty LLC."},
+            {"icon": "fas fa-chart-bar", "name": "Director of Intelligence", "dept": "Analytics & Research", "desc": "Manages market intelligence, competitive analysis, and data-driven strategy functions."},
+            {"icon": "fas fa-robot", "name": "Director of Automation", "dept": "Technology", "desc": "Leads Telegram bot development, AI-assisted monitoring tools, and digital automation platforms."},
+            {"icon": "fas fa-gavel", "name": "Director of Legal Affairs", "dept": "Legal & Compliance", "desc": "Manages corporate contracts, power-of-attorney services, and regulatory compliance operations."},
+            {"icon": "fas fa-headset", "name": "Director of Client Services", "dept": "Client Success", "desc": "Oversees the client portal, VIP concierge experience, and all account support functions."}
+        ] %}
+        <div class="col-lg-4 col-md-6">
+            <div class="service-card h-100" style="padding: 24px;">
+                <div class="service-icon mb-3" style="font-size: 2rem; color: var(--primary-color);">
+                    <i class="{{ leader.icon }}"></i>
+                </div>
+                <span class="badge bg-primary mb-2" style="font-size:11px;">{{ leader.dept }}</span>
+                <h4 style="color: var(--text-primary); font-size: 1rem; font-weight: 600;">{{ leader.name }}</h4>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">{{ leader.desc }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-6 mb-4">
+            <div class="card p-4" style="background: var(--bg-card); border: 1px solid var(--border-color);">
+                <h4 style="color: var(--text-primary);">Our Principles</h4>
+                <ul style="color: var(--text-secondary);">
+                    <li class="mb-2">Transparency in all client engagements</li>
+                    <li class="mb-2">Federal-grade compliance at every level</li>
+                    <li class="mb-2">Continuous threat intelligence and adaptation</li>
+                    <li class="mb-2">Client-first outcomes over institutional convenience</li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card p-4" style="background: var(--bg-card); border: 1px solid var(--border-color);">
+                <h4 style="color: var(--text-primary);">Leadership Since 2015</h4>
+                <p style="color: var(--text-secondary);">GEM Enterprise has been led by the same core team since inception, providing clients with continuity, institutional knowledge, and a decade-long track record of trusted service delivery.</p>
+                <a href="/leadership-vision" class="btn btn-outline-primary btn-sm">Read Our Vision</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

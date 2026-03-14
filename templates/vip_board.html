@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}VIP Board Members - Gem Assist Enterprise{% endblock %}
+{% block content %}
+<div class="page-header py-5 text-center">
+    <div class="container">
+        <h1><i class="fas fa-crown me-3 text-warning"></i>VIP Board Members</h1>
+        <p class="lead">Distinguished board members and strategic advisors driving GEM Enterprise's mission</p>
+    </div>
+</div>
+<div class="container py-5">
+    <div class="row mb-5">
+        <div class="col-12 text-center mb-4">
+            <span class="section-eyebrow">Executive Leadership</span>
+            <h2 class="section-title-modern">Strategic Board of Directors</h2>
+            <p class="section-description">Our board members bring decades of combined expertise in cybersecurity, finance, real estate, and federal compliance.</p>
+        </div>
+    </div>
+    <div class="row g-4 mb-5">
+        {% for member in [
+            {"name": "Robert A. Harrington", "title": "Chairman & Chief Executive Officer", "bg": "Cybersecurity", "desc": "25+ years in federal cybersecurity and digital asset protection. Former advisor to multiple government agencies."},
+            {"name": "Dr. Patricia Wells", "title": "Chief Operating Officer", "bg": "Operations", "desc": "Expert in enterprise operations and risk management with a track record in Fortune 500 security environments."},
+            {"name": "Marcus J. Fontaine", "title": "Chief Financial Officer", "bg": "Finance", "desc": "Former investment banker with deep expertise in portfolio management, asset recovery, and institutional trust."},
+            {"name": "Sandra L. Reeves", "title": "Chief Compliance Officer", "bg": "Compliance", "desc": "Specialist in federal regulatory compliance, AML frameworks, and multi-jurisdictional legal structures."},
+            {"name": "Lt. Col. David Osei (Ret.)", "title": "Director of Security Operations", "bg": "Security", "desc": "Decorated military intelligence officer with 20 years of cyber threat analysis and incident response leadership."},
+            {"name": "Elena Vásquez, Esq.", "title": "General Counsel & Board Secretary", "bg": "Legal", "desc": "Senior legal advisor specializing in real estate law, corporate governance, and digital assets regulation."}
+        ] %}
+        <div class="col-lg-4 col-md-6">
+            <div class="card h-100" style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 24px;">
+                <div class="text-center mb-3">
+                    <div style="width:80px;height:80px;background:linear-gradient(135deg,var(--primary-color),var(--info-color));border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:2rem;color:white;">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <span class="badge bg-warning text-dark mb-2">{{ member.bg }}</span>
+                    <h4 style="color: var(--text-primary); font-size: 1rem; font-weight: 600; margin-bottom: 4px;">{{ member.name }}</h4>
+                    <p style="color: var(--primary-color); font-size: 0.85rem; margin-bottom: 0;">{{ member.title }}</p>
+                </div>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; text-align: center;">{{ member.desc }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card text-center py-5" style="background: linear-gradient(135deg, var(--bg-card), var(--bg-darker)); border: 1px solid var(--primary-color);">
+                <div class="card-body">
+                    <h3 style="color: var(--text-primary);">Board Inquiries & Governance</h3>
+                    <p style="color: var(--text-secondary);">For board communications, investor relations, or governance matters, contact our Office of the Board Secretary.</p>
+                    <a href="/contact" class="btn btn-primary me-2">Contact the Board</a>
+                    <a href="/leadership-vision" class="btn btn-outline-primary">View Leadership Vision</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

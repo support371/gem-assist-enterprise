@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}GEM News & Newsletter - Gem Assist Enterprise{% endblock %}
+{% block content %}
+<div class="page-header py-5 text-center">
+    <div class="container">
+        <h1><i class="fas fa-newspaper me-3"></i>GEM News & Newsletter</h1>
+        <p class="lead">Stay informed with the latest updates on cybersecurity, real estate, and enterprise services</p>
+    </div>
+</div>
+<div class="container py-5">
+    <div class="row mb-5">
+        <div class="col-lg-8">
+            <h3 style="color: var(--text-primary); margin-bottom: 24px;">Latest Updates</h3>
+            {% for article in [
+                {"icon": "fas fa-shield-virus", "tag": "Cybersecurity", "tag_class": "danger", "title": "GEM Enterprise Expands Threat Monitoring Coverage to Cover Emerging AI-Based Attacks", "date": "March 2025", "excerpt": "Our threat intelligence team has deployed new AI-powered detection modules to identify and neutralize social engineering and deepfake-based attacks targeting enterprise clients."},
+                {"icon": "fas fa-building", "tag": "Real Estate", "tag_class": "success", "title": "Alliance Trust Realty Closes Record Portfolio Quarter with $42M in Managed Assets", "date": "February 2025", "excerpt": "Alliance Trust Realty LLC reports a record-breaking quarter, closing several high-value residential and commercial transactions across multiple jurisdictions."},
+                {"icon": "fas fa-robot", "tag": "Technology", "tag_class": "info", "title": "New Telegram Bot Automation Suite Released for Enterprise Clients", "date": "January 2025", "excerpt": "Our automation division has launched the next generation of Telegram-based workflow bots, enabling enterprise clients to receive real-time security alerts and account notifications."},
+                {"icon": "fas fa-gavel", "tag": "Compliance", "tag_class": "warning", "title": "GEM Enterprise Achieves Federal Compliance Certification Renewal for 2025", "date": "January 2025", "excerpt": "Our compliance team has successfully renewed all federal-level certifications, reinforcing our commitment to regulated asset recovery and trust services."}
+            ] %}
+            <div class="card mb-4" style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 24px;">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <div style="background: linear-gradient(135deg, var(--primary-color), var(--info-color)); border-radius: 8px; width: 44px; height: 44px; display:flex; align-items:center; justify-content:center; color:white;">
+                        <i class="{{ article.icon }}"></i>
+                    </div>
+                    <div>
+                        <span class="badge bg-{{ article.tag_class }} me-2">{{ article.tag }}</span>
+                        <small style="color: var(--text-muted);">{{ article.date }}</small>
+                    </div>
+                </div>
+                <h5 style="color: var(--text-primary); font-weight: 600;">{{ article.title }}</h5>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 12px;">{{ article.excerpt }}</p>
+                <a href="/contact" class="btn btn-outline-primary btn-sm">Read More</a>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="col-lg-4">
+            <div class="card p-4 mb-4" style="background: var(--bg-card); border: 1px solid var(--primary-color);">
+                <h5 style="color: var(--text-primary);">Subscribe to Our Newsletter</h5>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Receive monthly threat intelligence briefings, market updates, and company news directly to your inbox.</p>
+                <form>
+                    <div class="mb-3">
+                        <input type="email" class="form-control" placeholder="your@email.com" style="background: var(--bg-darker); border: 1px solid var(--border-color); color: var(--text-primary);">
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Subscribe</button>
+                </form>
+                <p class="mt-2" style="color: var(--text-muted); font-size: 0.8rem;">No spam. Unsubscribe anytime. Enterprise-grade privacy guaranteed.</p>
+            </div>
+            <div class="card p-4" style="background: var(--bg-card); border: 1px solid var(--border-color);">
+                <h5 style="color: var(--text-primary);">Topics</h5>
+                {% for topic in ["Cybersecurity Intelligence", "Real Estate Updates", "Federal Compliance", "Asset Recovery", "Technology & Automation", "Executive Insights"] %}
+                <a href="#" class="d-block mb-2 text-decoration-none" style="color: var(--text-secondary); font-size: 0.9rem;"><i class="fas fa-chevron-right me-2 text-primary"></i>{{ topic }}</a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

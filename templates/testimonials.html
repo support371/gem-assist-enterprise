@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Real Estate Testimonials - Gem Assist Enterprise{% endblock %}
+{% block content %}
+<div class="page-header py-5 text-center">
+    <div class="container">
+        <h1><i class="fas fa-star me-3 text-warning"></i>Real Estate Testimonials</h1>
+        <p class="lead">Hear from clients who have trusted Alliance Trust Realty LLC and GEM Enterprise with their real estate and security needs</p>
+    </div>
+</div>
+<div class="container py-5">
+    <div class="row mb-4">
+        <div class="col-12 text-center">
+            <div class="row g-3 justify-content-center mb-5">
+                {% for stat in [("500+", "Clients Served"), ("$200M+", "Portfolio Managed"), ("98%", "Satisfaction Rate"), ("10+", "Years Experience")] %}
+                <div class="col-6 col-md-3">
+                    <div class="card p-3 text-center" style="background: var(--bg-card); border: 1px solid var(--border-color);">
+                        <h3 style="color: var(--primary-color); font-weight: 700; font-size: 2rem;">{{ stat[0] }}</h3>
+                        <small style="color: var(--text-muted);">{{ stat[1] }}</small>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <div class="row g-4">
+        {% for t in [
+            {"initial": "M", "name": "Michael T.", "role": "Commercial Property Investor", "stars": 5, "text": "GEM Enterprise handled our commercial portfolio transition with exceptional care. The combination of cybersecurity oversight and real estate expertise is unique in the market."},
+            {"initial": "S", "name": "Sarah & David R.", "role": "Residential Buyers", "stars": 5, "text": "Alliance Trust Realty guided us through a complex property purchase with total transparency. We felt protected at every step — from contract to close."},
+            {"initial": "J", "name": "James O.", "role": "Asset Recovery Client", "stars": 5, "text": "After a serious cyber incident affected our accounts, GEM's recovery team stepped in immediately. They recovered assets we thought were gone and implemented monitoring that has kept us safe since."},
+            {"initial": "A", "name": "Amara F.", "role": "Trust Beneficiary", "stars": 5, "text": "The power of attorney and trust management services were handled with the highest legal and professional standards. I would not trust anyone else with these sensitive matters."},
+            {"initial": "R", "name": "Robert K.", "role": "Real Estate Developer", "stars": 5, "text": "Their investment portfolio advisory helped us identify three off-market opportunities in Q3. ROI exceeded projections by 18%. Outstanding team."},
+            {"initial": "L", "name": "Linda C.", "role": "VIP Concierge Member", "stars": 5, "text": "The VIP client experience is exactly what the name implies. Dedicated advisor, same-day responses, and a level of discretion that matters when stakes are high."}
+        ] %}
+        <div class="col-lg-4 col-md-6">
+            <div class="card h-100 p-4" style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px;">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <div style="width:48px; height:48px; border-radius:50%; background:linear-gradient(135deg,var(--primary-color),var(--info-color)); display:flex; align-items:center; justify-content:center; font-size:1.1rem; font-weight:700; color:white; flex-shrink:0;">{{ t.initial }}</div>
+                    <div>
+                        <div style="color: var(--text-primary); font-weight: 600; font-size: 0.95rem;">{{ t.name }}</div>
+                        <div style="color: var(--text-muted); font-size: 0.8rem;">{{ t.role }}</div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    {% for i in range(t.stars) %}<i class="fas fa-star text-warning"></i>{% endfor %}
+                </div>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; font-style: italic; line-height: 1.6;">"{{ t.text }}"</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="text-center mt-5">
+        <a href="/contact" class="btn btn-primary btn-lg me-3">Work With Us</a>
+        <a href="/services" class="btn btn-outline-primary btn-lg">Explore Services</a>
+    </div>
+</div>
+{% endblock %}
