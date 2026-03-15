@@ -14,211 +14,213 @@
     <link href="{{ url_for('static', filename='css/modern-enterprise.css') }}" rel="stylesheet">
     <link href="{{ url_for('static', filename='css/animations.css') }}" rel="stylesheet">
     <link href="{{ url_for('static', filename='css/performance.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/nav-override.css') }}" rel="stylesheet">
 </head>
 <body>
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
-        <div class="container">
-            <a class="navbar-brand d-flex align-items-center" href="/">
-                <i class="fas fa-shield-alt me-2"></i>
-                <strong>GEM ENTERPRISE</strong>
-            </a>
-            
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="/">
-                            <i class="fas fa-home me-1"></i>Home
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="/about">
-                            <i class="fas fa-info-circle me-1"></i>About
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="/leadership-vision">
-                            <i class="fas fa-users-cog me-1"></i>Leadership
-                        </a>
-                    </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
-                            <i class="fas fa-cogs me-1"></i>Services
-                        </a>
-                        <ul class="dropdown-menu dropdown-menu-dark">
-                            <li><a class="dropdown-item" href="/">
-                                <i class="fas fa-home me-2"></i>Home
-                            </a></li>
-                            <li><a class="dropdown-item" href="/services">
-                                <i class="fas fa-list me-2"></i>All Services
-                            </a></li>
-                            <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item" href="/business-analysis-service">
-                                <i class="fas fa-chart-network me-2"></i>Business Analysis & Integration
-                            </a></li>
-                            <li><a class="dropdown-item" href="/telegram-bot-automation">
-                                <i class="fab fa-telegram me-2"></i>Telegram Bot Automation
-                            </a></li>
-                            <li><a class="dropdown-item" href="/recovery-service-handbook">
-                                <i class="fas fa-book me-2"></i>Recovery Service Handbook
-                            </a></li>
-                            <li><a class="dropdown-item" href="/power_of_attorney">
-                                <i class="fas fa-gavel me-2"></i>Power of Attorney
-                            </a></li>
-                            <li><a class="dropdown-item" href="/monitoring-threats">
-                                <i class="fas fa-eye me-2"></i>Threat Monitoring
-                            </a></li>
-                            <li><a class="dropdown-item" href="/investment-portfolio">
-                                <i class="fas fa-chart-line me-2"></i>Investment Portfolio
-                            </a></li>
-                            <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item" href="/market-insights">
-                                <i class="fas fa-chart-bar me-2"></i>Market Insights
-                            </a></li>
-                        </ul>
-                    </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
-                            <i class="fas fa-users me-1"></i>Community
-                        </a>
-                        <ul class="dropdown-menu dropdown-menu-dark">
-                            <li><a class="dropdown-item" href="/real-estate-testimonials">
-                                <i class="fas fa-star me-2"></i>Testimonials
-                            </a></li>
-                            <li><a class="dropdown-item" href="/partners-and-trustees">
-                                <i class="fas fa-handshake me-2"></i>Partners & Trustees
-                            </a></li>
-                            <li><a class="dropdown-item" href="/teams">
-                                <i class="fas fa-user-friends me-2"></i>Our Teams
-                            </a></li>
-                            <li><a class="dropdown-item" href="/vip-board-members">
-                                <i class="fas fa-crown me-2"></i>Executive Board (VIP)
-                            </a></li>
-                            <li><a class="dropdown-item" href="/leadership">
-                                <i class="fas fa-user-tie me-2"></i>Leadership & Board
-                            </a></li>
-                            <li><a class="dropdown-item" href="/gem-news-and-newsletter">
-                                <i class="fas fa-newspaper me-2"></i>News & Newsletter
-                            </a></li>
-                        </ul>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="/contact">
-                            <i class="fas fa-envelope me-1"></i>Contact
-                        </a>
-                    </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
-                            <i class="fas fa-user-circle me-1"></i>Access
-                        </a>
-                        <ul class="dropdown-menu dropdown-menu-dark">
-                            <li><a class="dropdown-item" href="/client-access">
-                                <i class="fas fa-user me-2"></i>Client Portal
-                            </a></li>
-                            <li><a class="dropdown-item" href="/admin-panel">
-                                <i class="fas fa-cog me-2"></i>Admin Panel
-                            </a></li>
-                        </ul>
-                    </li>
+
+<!-- ═══ NAVIGATION ═══════════════════════════════════════════════════════ -->
+<nav class="navbar navbar-expand-lg navbar-dark gem-nav fixed-top">
+    <div class="container-fluid px-3 px-lg-4">
+
+        <!-- Brand -->
+        <a class="navbar-brand gem-brand" href="/">
+            <i class="fas fa-shield-alt me-2 text-primary"></i>
+            <span>GEM ENTERPRISE</span>
+        </a>
+
+        <!-- Toggler -->
+        <button class="navbar-toggler gem-toggler border-0" type="button"
+                data-bs-toggle="collapse" data-bs-target="#gemNav"
+                aria-controls="gemNav" aria-expanded="false">
+            <i class="fas fa-bars fa-lg"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="gemNav">
+
+            <!-- ── Main Links ─────────────────────── -->
+            <ul class="navbar-nav mx-auto text-center text-lg-start gap-0 gap-lg-1 pt-3 pt-lg-0">
+
+                <li class="nav-item">
+                    <a class="nav-link gem-link" href="/"><i class="fas fa-home me-2 d-lg-none"></i>Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link gem-link" href="/about"><i class="fas fa-info-circle me-2 d-lg-none"></i>About</a>
+                </li>
+
+                <!-- SERVICES -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link gem-link gem-dropdown-toggle" href="#" role="button"
+                       data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                        <i class="fas fa-cogs me-2 d-lg-none"></i>Services
+                        <i class="fas fa-caret-down ms-1 gem-caret"></i>
+                    </a>
+                    <div class="dropdown-menu gem-dropdown p-3">
+                        <div class="gem-dd-section-label">
+                            <i class="fas fa-shield-alt text-primary me-2"></i>Cybersecurity
+                        </div>
+                        <a class="gem-dd-item" href="/services"><i class="fas fa-list-ul me-3"></i>All Services</a>
+                        <a class="gem-dd-item" href="/monitoring-threats"><i class="fas fa-eye me-3"></i>Threat Monitoring</a>
+                        <a class="gem-dd-item" href="/recovery-service-handbook"><i class="fas fa-book-open me-3"></i>Asset Recovery Handbook</a>
+                        <a class="gem-dd-item" href="/telegram-bot-automation"><i class="fab fa-telegram me-3"></i>Telegram Bot Automation</a>
+                        <a class="gem-dd-item" href="/business-analysis-service"><i class="fas fa-chart-bar me-3"></i>Business Analysis</a>
+
+                        <div class="gem-dd-divider"></div>
+                        <div class="gem-dd-section-label">
+                            <i class="fas fa-building text-success me-2"></i>Real Estate
+                        </div>
+                        <a class="gem-dd-item" href="/investment-portfolio"><i class="fas fa-chart-line me-3"></i>Investment Portfolio</a>
+                        <a class="gem-dd-item" href="/alliance-trust-realty"><i class="fas fa-home me-3"></i>Alliance Trust Realty</a>
+
+                        <div class="gem-dd-divider"></div>
+                        <div class="gem-dd-section-label">
+                            <i class="fas fa-coins text-warning me-2"></i>Financial
+                        </div>
+                        <a class="gem-dd-item" href="/qfs-platform"><i class="fas fa-layer-group me-3"></i>QFS Platform</a>
+                        <a class="gem-dd-item" href="/401k-protection"><i class="fas fa-piggy-bank me-3"></i>401k Protection</a>
+                        <a class="gem-dd-item" href="/power_of_attorney"><i class="fas fa-gavel me-3"></i>Power of Attorney</a>
+                    </div>
+                </li>
+
+                <!-- COMPANY -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link gem-link gem-dropdown-toggle" href="#" role="button"
+                       data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                        <i class="fas fa-building me-2 d-lg-none"></i>Company
+                        <i class="fas fa-caret-down ms-1 gem-caret"></i>
+                    </a>
+                    <div class="dropdown-menu gem-dropdown p-3">
+                        <div class="gem-dd-section-label">
+                            <i class="fas fa-users-cog text-primary me-2"></i>Leadership
+                        </div>
+                        <a class="gem-dd-item" href="/leadership-vision"><i class="fas fa-eye me-3"></i>Leadership &amp; Vision</a>
+                        <a class="gem-dd-item" href="/vip-board-members"><i class="fas fa-crown me-3"></i>Executive Board</a>
+                        <a class="gem-dd-item" href="/teams"><i class="fas fa-user-friends me-3"></i>Our Teams</a>
+
+                        <div class="gem-dd-divider"></div>
+                        <div class="gem-dd-section-label">
+                            <i class="fas fa-hands-helping text-info me-2"></i>Community
+                        </div>
+                        <a class="gem-dd-item" href="/partners-and-trustees"><i class="fas fa-handshake me-3"></i>Partners &amp; Trustees</a>
+                        <a class="gem-dd-item" href="/client-access"><i class="fas fa-id-card me-3"></i>Membership Portal</a>
+                        <a class="gem-dd-item" href="/real-estate-testimonials"><i class="fas fa-star me-3"></i>Client Testimonials</a>
+                    </div>
+                </li>
+
+                <!-- RESOURCES -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link gem-link gem-dropdown-toggle" href="#" role="button"
+                       data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                        <i class="fas fa-folder-open me-2 d-lg-none"></i>Resources
+                        <i class="fas fa-caret-down ms-1 gem-caret"></i>
+                    </a>
+                    <div class="dropdown-menu gem-dropdown p-3">
+                        <a class="gem-dd-item" href="/gem-news-and-newsletter"><i class="fas fa-newspaper me-3"></i>News &amp; Newsletter</a>
+                        <a class="gem-dd-item" href="/market-insights"><i class="fas fa-chart-area me-3"></i>Market Insights</a>
+                        <a class="gem-dd-item" href="/recovery-service-handbook"><i class="fas fa-file-alt me-3"></i>ATR Templates</a>
+                        <a class="gem-dd-item" href="/telegram-bot-automation"><i class="fab fa-telegram me-3"></i>CyberWealth Bots</a>
+                        <a class="gem-dd-item" href="/client-access"><i class="fas fa-lock me-3"></i>Client Portal</a>
+                    </div>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link gem-link" href="/contact"><i class="fas fa-envelope me-2 d-lg-none"></i>Contact</a>
+                </li>
+
+            </ul>
+
+            <!-- ── CTA Buttons ─────────────────────── -->
+            <div class="d-flex flex-column flex-lg-row align-items-center gap-2 pb-3 pb-lg-0 mt-2 mt-lg-0">
+                <a href="/client-access" class="gem-btn-portal">
+                    <i class="fas fa-lock me-2"></i>Client Portal
+                </a>
+                <a href="https://github.com/support371" target="_blank" class="gem-btn-github">
+                    <i class="fab fa-github me-2"></i>Login with GitHub
+                </a>
+            </div>
+
+        </div><!-- /collapse -->
+    </div>
+</nav>
+<!-- ═════════════════════════════════════════════════════════════════════ -->
+
+{% block content %}{% endblock %}
+
+<footer class="footer mt-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <h5><i class="fas fa-shield-alt me-2"></i>GEM Enterprise</h5>
+                <p class="text-muted">Professional Security & Trust Services providing comprehensive digital threat monitoring, asset recovery, real estate services, and cybersecurity solutions.</p>
+                <div class="verification-badges">
+                    <span class="badge bg-success me-2"><i class="fas fa-check-circle me-1"></i>Verified Secure</span>
+                    <span class="badge bg-primary"><i class="fas fa-star me-1"></i>Trusted Partner</span>
+                </div>
+            </div>
+            <div class="col-lg-2 mb-4">
+                <h6>Services</h6>
+                <ul class="list-unstyled">
+                    <li><a href="/services" class="text-muted">All Services</a></li>
+                    <li><a href="/telegram-bot-automation" class="text-muted">Telegram Bot</a></li>
+                    <li><a href="/monitoring-threats" class="text-muted">Threat Monitoring</a></li>
+                    <li><a href="/investment-portfolio" class="text-muted">Investments</a></li>
                 </ul>
             </div>
-        </div>
-    </nav>
-{% block content %}{% endblock %}
-<footer class="footer mt-5">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-4 mb-4">
-                    <h5><i class="fas fa-shield-alt me-2"></i>GEM Enterprise</h5>
-                    <p class="text-muted">Professional Security & Trust Services providing comprehensive digital threat monitoring, asset recovery, real estate services, and cybersecurity solutions.</p>
-                    <div class="verification-badges">
-                        <span class="badge bg-success me-2">
-                            <i class="fas fa-check-circle me-1"></i>Verified Secure
-                        </span>
-                        <span class="badge bg-primary">
-                            <i class="fas fa-star me-1"></i>Trusted Partner
-                        </span>
-                    </div>
-                </div>
-                
-                <div class="col-lg-2 mb-4">
-                    <h6>Services</h6>
-                    <ul class="list-unstyled">
-                        <li><a href="/services" class="text-muted">All Services</a></li>
-                        <li><a href="/telegram-bot-automation" class="text-muted">Telegram Bot</a></li>
-                        <li><a href="/monitoring-threats" class="text-muted">Threat Monitoring</a></li>
-                        <li><a href="/investment-portfolio" class="text-muted">Investments</a></li>
-                    </ul>
-                </div>
-                
-                <div class="col-lg-2 mb-4">
-                    <h6>Company</h6>
-                    <ul class="list-unstyled">
-                        <li><a href="/about" class="text-muted">About Us</a></li>
-                        <li><a href="/teams" class="text-muted">Our Team</a></li>
-                        <li><a href="/leadership" class="text-muted">Leadership</a></li>
-                        <li><a href="/partners-and-trustees" class="text-muted">Partners</a></li>
-                        <li><a href="/gem-news-and-newsletter" class="text-muted">News</a></li>
-                    </ul>
-                </div>
-                
-                <div class="col-lg-2 mb-4">
-                    <h6>Support</h6>
-                    <ul class="list-unstyled">
-                        <li><a href="/contact" class="text-muted">Contact</a></li>
-                        <li><a href="/client-access" class="text-muted">Client Portal</a></li>
-                        <li><a href="/real-estate-testimonials" class="text-muted">Testimonials</a></li>
-                        <li><a href="/power_of_attorney" class="text-muted">Legal Services</a></li>
-                    </ul>
-                </div>
-                
-                <div class="col-lg-2 mb-4">
-                    <h6>Connect</h6>
-                    <div class="contact-info mb-3">
-                        <p class="text-muted mb-1">
-                            <i class="fas fa-phone me-2"></i>
-                            <a href="tel:+18603054376" class="text-muted">+1 (860) 305-4376</a>
-                        </p>
-                        <p class="text-muted mb-1">
-                            <i class="fas fa-envelope me-2"></i>
-                            <a href="mailto:Admin@gemcybersecurityassist.com" class="text-muted">Admin@gemcybersecurityassist.com</a>
-                        </p>
-                    </div>
-                    <div class="social-links">
-                        <a href="#" class="text-muted me-3"><i class="fab fa-linkedin fa-lg"></i></a>
-                        <a href="#" class="text-muted me-3"><i class="fab fa-twitter fa-lg"></i></a>
-                        <a href="#" class="text-muted me-3"><i class="fab fa-telegram fa-lg"></i></a>
-                        <a href="mailto:support@gemcybersecurityassist.com" class="text-muted"><i class="fas fa-envelope fa-lg"></i></a>
-                    </div>
-                </div>
+            <div class="col-lg-2 mb-4">
+                <h6>Company</h6>
+                <ul class="list-unstyled">
+                    <li><a href="/about" class="text-muted">About Us</a></li>
+                    <li><a href="/teams" class="text-muted">Our Teams</a></li>
+                    <li><a href="/vip-board-members" class="text-muted">Executive Board</a></li>
+                    <li><a href="/partners-and-trustees" class="text-muted">Partners</a></li>
+                </ul>
             </div>
-            
-            <hr class="my-4">
-            
-            <div class="row align-items-center">
-                <div class="col-md-6">
-                    <p class="text-muted mb-0">&copy; 2025 GEM Cybersecurity & Monitoring Assist + Alliance Trust Realty LLC. All rights reserved.</p>
+            <div class="col-lg-2 mb-4">
+                <h6>Resources</h6>
+                <ul class="list-unstyled">
+                    <li><a href="/gem-news-and-newsletter" class="text-muted">News</a></li>
+                    <li><a href="/market-insights" class="text-muted">Market Insights</a></li>
+                    <li><a href="/real-estate-testimonials" class="text-muted">Testimonials</a></li>
+                    <li><a href="/contact" class="text-muted">Contact</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-2 mb-4">
+                <h6>Connect</h6>
+                <div class="contact-info mb-3">
+                    <p class="text-muted mb-1"><i class="fas fa-phone me-2"></i><a href="tel:+18603054376" class="text-muted">+1 (860) 305-4376</a></p>
+                    <p class="text-muted mb-1"><i class="fas fa-envelope me-2"></i><a href="mailto:Admin@gemcybersecurityassist.com" class="text-muted">Admin@gemcybersecurityassist.com</a></p>
                 </div>
-                <div class="col-md-6 text-md-end">
-                    <small class="text-muted">
-                        <i class="fas fa-lock me-1"></i>Secure • 
-                        <i class="fas fa-certificate me-1"></i>Certified • 
-                        <i class="fas fa-shield-check me-1"></i>Protected
-                    </small>
+                <div class="social-links">
+                    <a href="#" class="text-muted me-3"><i class="fab fa-linkedin fa-lg"></i></a>
+                    <a href="#" class="text-muted me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                    <a href="#" class="text-muted me-3"><i class="fab fa-telegram fa-lg"></i></a>
+                    <a href="mailto:support@gemcybersecurityassist.com" class="text-muted"><i class="fas fa-envelope fa-lg"></i></a>
                 </div>
             </div>
         </div>
-    </footer>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/notion-cms.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/ai-support.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/modern-enterprise.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/performance.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/media-manager.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/animations.js') }}"></script>
+        <hr class="my-4">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <p class="text-muted mb-0">&copy; 2025 GEM Cybersecurity & Monitoring Assist + Alliance Trust Realty LLC. All rights reserved.</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <small class="text-muted">
+                    <i class="fas fa-lock me-1"></i>Secure &bull;
+                    <i class="fas fa-certificate me-1"></i>Certified &bull;
+                    <i class="fas fa-shield-alt me-1"></i>Protected
+                </small>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script src="{{ url_for('static', filename='js/notion-cms.js') }}"></script>
+<script src="{{ url_for('static', filename='js/ai-support.js') }}"></script>
+<script src="{{ url_for('static', filename='js/modern-enterprise.js') }}"></script>
+<script src="{{ url_for('static', filename='js/performance.js') }}"></script>
+<script src="{{ url_for('static', filename='js/media-manager.js') }}"></script>
+<script src="{{ url_for('static', filename='js/animations.js') }}"></script>
 </body>
 </html>
